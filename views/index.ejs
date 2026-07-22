@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang= "en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" 
+        content = "width=device-width, initial-scale=1.0">
+        <title>My weather app</title>
+        <link rel="stylesheet" href="/styles/main.css">
+    </head>
+    <style>
+        
+    </style>
+
+    <body>
+        <div class="container">
+
+
+            <div class="head">
+                <h1 id="header">Weather App</h1>
+                <p>Current weather for your location</p>
+                <form action="/submit" method="POST">
+                    <input type="textarea" name="placeName" placeholder="Enter your location">
+                    <input type="submit" value="Get Weather">
+                </form>  
+            </div>
+
+            <% if (locals.data) { %>
+
+             
+              
+                    <div class="location">
+                        <h6>Location</h6>
+                        <h2><%= data.name %></h2>
+                        <img src="" />
+                    </div>
+
+                    <div class="weather">
+                        <h6>Weather</h6>
+                        <img src="" />
+                        <p>Description: <%= data.weather[0].description %></p>
+                    </div>
+
+                    <div class="coordinates">
+                        <h6>Coordinates</h6>
+                        <p>Lon: <%= data.coord.lon %> </p>
+                        <p>Lat: <%= data.coord.lat %></p>
+                    </div>
+
+                    <div class="main">
+                        <h6>Main</h6>
+                        <p>Temp: <%= data.main.temp %> °C</p>
+                        <p>Temp Min: <%= data.main.temp_min %> °C</p>
+                        <p>Temp Max: <%= data.main.temp_max %> °C</p>
+                        <p>Pressure: <%= data.main.pressure %> hPa</p>
+                    </div>
+
+                    <div class="wind">
+                        <h6>Wind</h6>
+                        <p>Speed: <%= data.wind.speed %> m/s</p>
+                    </div>
+
+                    <div class="time_name">
+                        <div class="timezone">
+                            <h6>Timezone</h6>
+                            <p><%= data.timezone %> </p>
+                        </div>
+
+                        <div class="name">
+                            <h6>Name</h6>
+                            <p><%= data.name %> </p>
+                        </div>
+                    </div>
+
+                
+
+            <% } %>
+
+
+            
+
+            <footer class="footer">Data provided by Patoski</footer>
+        </div>
+    </body>
+    
+</html>    
